@@ -20,6 +20,10 @@ gemeinsamen App-Start, Lint, Typecheck, Tests, Build und Formatierung.
 `concurrently` startet die drei Entwicklungsserver zusammen. Node.js
 `>=22.13.0` ist im Root-Manifest festgelegt.
 
+`.env.example` enthält eine öffentliche API-URL und nicht geheime lokale
+Firebase-Emulator-Platzhalter für spätere Integrationen. Die aktuellen Apps
+lesen diese Werte nicht; für M1 ist keine `.env`-Datei erforderlich.
+
 Der aktuelle B02-Branch enthält Next.js-App-Einstiegspunkte für Client und
 Administration sowie einen Server mit `GET /api/v1/health`. Das sind technische
 Startpunkte; Karten-, Admin- und Fachfunktionen sind noch nicht implementiert.

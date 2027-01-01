@@ -48,6 +48,13 @@ Sequenzdiagramm zeigt den Formatierungsablauf. `npm run dev` startet über
 | Admin  | 3001 | `http://localhost:3001`               |
 | Server | 3002 | `http://localhost:3002/api/v1/health` |
 
+Die Startpunkte benötigen keine Umgebungsvariablen oder Zugangsdaten. Die
+Werte in `.env.example` sind derzeit nicht eingelesen: `NEXT_PUBLIC_API_BASE_URL`
+ist für künftige Browser-API-Aufrufe vorgesehen; Firebase-Projekt-ID und
+Emulator-Adressen sind Platzhalter für die späteren Firebase-Issues. Es läuft
+kein Emulator und es gibt noch keinen Firebase-, FCM- oder Geocoder-Adapter.
+Der Health-Aufruf bestätigt ausschließlich die Erreichbarkeit des Serverprozesses.
+
 ```mermaid
 sequenceDiagram
   autonumber

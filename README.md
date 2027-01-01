@@ -148,9 +148,22 @@ npm run dev:admin  # http://localhost:3001
 npm run dev:server # http://localhost:3002; health: /api/v1/health
 ```
 
+No environment file or external credentials are needed to run the current M1
+apps. The root `.env.example` records the public API URL for future browser
+calls and non-secret Firebase emulator placeholders for later work. It is a
+reference file: the current app entry points do not read these values, and no
+Firebase emulator is installed or started by `npm run dev`.
+
+Firebase Auth, Firestore, FCM, and geocoding are not integrated yet. Their
+absence does not block local startup. The server health endpoint confirms only
+that the API process responds; it does not report external service readiness or
+successful warning delivery. When integrations are added, browser-visible
+configuration must use `NEXT_PUBLIC_*` only for intentionally public values;
+Firebase Admin configuration and credentials must remain server-side and must
+not be copied from production.
+
 Root quality commands are `npm run lint`, `npm run typecheck`, `npm test`,
-`npm run build`, and `npm run format`. Environment-specific setup and external
-service mocks are tracked separately in B03.
+`npm run build`, and `npm run format`.
 
 The repository does not yet contain a completed application
 implementation.

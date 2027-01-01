@@ -71,6 +71,11 @@ Die aktuellen Laufzeitbeziehungen sind klein und explizit:
   Abhängigkeiten ein; Next.js transpiliert das Paket über die App-Konfiguration.
 - `npm run dev` nutzt `concurrently` für `dev:client`, `dev:admin` und
   `dev:server` und beendet die übrigen Prozesse beim Ende eines Teilprozesses.
+- `.env.example` hält eine zukünftige öffentliche API-Basis-URL und lokale
+  Firebase-Emulator-Platzhalter fest. Kein aktuelles App-Modul liest diese
+  Werte; lokale Entwicklung benötigt daher keine externe Konfiguration.
+- Firebase, FCM und Geocoding sind nicht integriert. Der Health-Endpunkt
+  beschreibt nur den laufenden API-Prozess und keine Provider-Bereitschaft.
 - `package.json` orchestriert die Workspace-Skripte; ESLint prüft die
   Importgrenzen Client/Admin↔Server.
 - Der Graphify-Codex-Hook ruft `graphify hook-check` auf; die Installation
