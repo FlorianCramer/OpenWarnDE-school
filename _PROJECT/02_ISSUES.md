@@ -93,13 +93,19 @@ vorgeschlagenen Struktur in einer kurzen ADR festhalten.
 
 **Abnahmekriterien:**
 
-- [ ] Repository-Inventar, Ausgangscommit (falls vorhanden) und Wiederverwendung
+- [x] Repository-Inventar, Ausgangscommit (falls vorhanden) und Wiederverwendung
       bzw. konkrete Zugriffsblocker dokumentiert.
-- [ ] Client, Admin, Backend und geteilte Verträge haben klare Orte und Grenzen.
-- [ ] AGENTS.md, _PROJECT/, README und Quellenablage korrekt berücksichtigt.
-- [ ] GitHub-Label-/Milestone-/Issue-Katalog ist bereit; bei freigegebenem
+- [x] Client, Admin, Backend und geteilte Verträge haben klare Orte und Grenzen.
+- [x] AGENTS.md, _PROJECT/, README und Quellenablage korrekt berücksichtigt.
+- [x] GitHub-Label-/Milestone-/Issue-Katalog ist bereit; bei freigegebenem
       Zugang tatsächlich synchronisiert, sonst explizit offen/blockiert.
-- [ ] Kein Verlust von bestehender Git-Historie oder Nutzeränderungen.
+- [x] Kein Verlust von bestehender Git-Historie oder Nutzeränderungen.
+
+**Bearbeitungsstand (2027-01-01):** Die lokalen B01-Abnahmekriterien sind
+erfüllt und in `_docs/architecture/01_REPOSITORY.md` belegt. `npm run format`
+bleibt wegen `EPERM` beim bereits gelöschten Graphify-Referenzordner blockiert;
+die geänderten Dokumente wurden separat mit Prettier geprüft. GitHub-Issue #1
+bleibt offen; es gab keinen Commit, PR oder Remote-Schreibzugriff.
 
 ### B02 – Workspace, Konfiguration, Modul- und API-Grundgerüst
 
