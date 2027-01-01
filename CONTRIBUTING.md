@@ -29,4 +29,3 @@ configuration. Never use production warning recipients or credentials in tests.
 Issue and pull request forms collect requirements, acceptance criteria,
 dependencies, effort, test evidence, decisions, and limitations. Keep school
 source material local and use only approved anonymized content in public.
-

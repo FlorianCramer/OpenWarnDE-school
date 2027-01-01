@@ -198,4 +198,3 @@ Freigabe nötig ist. Biete die nächste sinnvolle Aufgabe aus dem Backlog an.
 Wenn die Aufgabe blockiert ist, beschreibe den konkreten Blocker und was
 zur Fortsetzung erforderlich ist. Niemals einen nicht ausgeführten Schritt
 als ausgeführt darstellen.
-

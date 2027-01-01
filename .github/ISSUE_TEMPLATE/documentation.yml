@@ -1,8 +1,8 @@
 name: Documentation
 description: Plan or correct project documentation.
-title: '[DOCS] '
+title: "[DOCS] "
 labels:
-  - 'type:docs'
+  - "type:docs"
 assignees:
   - FlorianCramer
 body:
@@ -29,7 +29,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      placeholder: '- [ ] Content is accurate, understandable, and current'
+      placeholder: "- [ ] Content is accurate, understandable, and current"
     validations:
       required: true
   - type: textarea
@@ -51,4 +51,3 @@ body:
       label: Technical decisions, deviations, and limitations
     validations:
       required: true
-

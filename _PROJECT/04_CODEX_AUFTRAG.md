@@ -239,4 +239,3 @@ begründe Abweichung und sprich Priorisierung mit dem Projektbearbeiter ab.
 
 Beginne jetzt mit Schritt 0 und B01. Implementiere M1 iterativ anhand der
 konkreten Issues. Stoppe vor M2; die weitere Freigabe erfolgt gesondert.
-

@@ -30,4 +30,3 @@ Pull Requests. Der historische Branch `main` bleibt unangetastet; keine
 ## Code Formatierung (muss immer ausgeführt werden nach Änderungen)
 
 Führe "npm run format" aus um den Code in das gewünchte Format zu bringen.
-

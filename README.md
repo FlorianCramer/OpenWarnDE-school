@@ -27,4 +27,3 @@ application implementation.
 Follow [CONTRIBUTING.md](CONTRIBUTING.md) and the repository instructions in
 [AGENTS.md](AGENTS.md). Project work is tracked in GitHub Issues; no GitHub
 Project board is used.
-

@@ -77,4 +77,3 @@ operative Konkretisierung der Planung (keine neue Zwischenabgabe). Bezeichner,
 Git-Konventionen, Datenmodelle, Schnittstellen und Issue-Schnitt sind ergänzende
 technische Empfehlungen. Bei einem Konflikt die Quellen und den tatsächlichen
 Repository-Zustand prüfen und eine Entscheidung dokumentieren.
-
