@@ -518,19 +518,42 @@ referenzieren. Q01–Q05 und A01–A03 prüfen die gesamte Matrix.
 | NF07 | Muss      | B04, Q01–Q05      | CI, automatisierte und manuelle Nachweise                   |
 | NF08 | Muss      | B02, I04          | Austausch-/Erweiterungstest über Adapter                    |
 
-## GitHub-Mapping (erst nach realer Anlage ausfüllen)
+## GitHub-Mapping
 
-| Planungs-ID | Echte Issue-Nummer / URL | Status                                |
-| ----------- | ------------------------ | ------------------------------------- |
-| B01         | —                        | geplant                               |
-| B02         | —                        | geplant                               |
-| B03         | —                        | geplant                               |
-| B04         | —                        | geplant                               |
-| I01–I09     | —                        | geplant; je Issue eine Zeile ergänzen |
-| Q01–Q05     | —                        | geplant; je Issue eine Zeile ergänzen |
-| A01–A03     | —                        | geplant; je Issue eine Zeile ergänzen |
-| D01–D04     | —                        | geplant; je Issue eine Zeile ergänzen |
+Alle 25 Issues wurden angelegt und `FlorianCramer` zugewiesen. Die GitHub-
+Integration in dieser Sitzung kann Labels und Milestones weder erstellen noch
+zuweisen; diese Metadaten bleiben offen. Die geplanten Werte stehen in den
+Issue-Beschreibungen und der Soll-Zuordnung oben. Alle Issues sind offen.
+
+| Planungs-ID | GitHub-Issue                                                        | Status                             |
+| ----------- | ------------------------------------------------------------------- | ---------------------------------- |
+| B01         | [#1](https://github.com/FlorianCramer/OpenWarnDE-school/issues/1)   | offen; Labels/Milestone ausstehend |
+| B02         | [#2](https://github.com/FlorianCramer/OpenWarnDE-school/issues/2)   | offen; Labels/Milestone ausstehend |
+| B03         | [#3](https://github.com/FlorianCramer/OpenWarnDE-school/issues/3)   | offen; Labels/Milestone ausstehend |
+| B04         | [#4](https://github.com/FlorianCramer/OpenWarnDE-school/issues/4)   | offen; Labels/Milestone ausstehend |
+| I01         | [#5](https://github.com/FlorianCramer/OpenWarnDE-school/issues/5)   | offen; Labels/Milestone ausstehend |
+| I02         | [#6](https://github.com/FlorianCramer/OpenWarnDE-school/issues/6)   | offen; Labels/Milestone ausstehend |
+| I03         | [#7](https://github.com/FlorianCramer/OpenWarnDE-school/issues/7)   | offen; Labels/Milestone ausstehend |
+| I04         | [#8](https://github.com/FlorianCramer/OpenWarnDE-school/issues/8)   | offen; Labels/Milestone ausstehend |
+| I05         | [#9](https://github.com/FlorianCramer/OpenWarnDE-school/issues/9)   | offen; Labels/Milestone ausstehend |
+| I06         | [#10](https://github.com/FlorianCramer/OpenWarnDE-school/issues/10) | offen; Labels/Milestone ausstehend |
+| I07         | [#11](https://github.com/FlorianCramer/OpenWarnDE-school/issues/11) | offen; Labels/Milestone ausstehend |
+| I08         | [#12](https://github.com/FlorianCramer/OpenWarnDE-school/issues/12) | offen; Labels/Milestone ausstehend |
+| I09         | [#13](https://github.com/FlorianCramer/OpenWarnDE-school/issues/13) | offen; Labels/Milestone ausstehend |
+| Q01         | [#14](https://github.com/FlorianCramer/OpenWarnDE-school/issues/14) | offen; Labels/Milestone ausstehend |
+| Q02         | [#15](https://github.com/FlorianCramer/OpenWarnDE-school/issues/15) | offen; Labels/Milestone ausstehend |
+| Q03         | [#16](https://github.com/FlorianCramer/OpenWarnDE-school/issues/16) | offen; Labels/Milestone ausstehend |
+| Q04         | [#17](https://github.com/FlorianCramer/OpenWarnDE-school/issues/17) | offen; Labels/Milestone ausstehend |
+| Q05         | [#18](https://github.com/FlorianCramer/OpenWarnDE-school/issues/18) | offen; Labels/Milestone ausstehend |
+| A01         | [#19](https://github.com/FlorianCramer/OpenWarnDE-school/issues/19) | offen; Labels/Milestone ausstehend |
+| A02         | [#20](https://github.com/FlorianCramer/OpenWarnDE-school/issues/20) | offen; Labels/Milestone ausstehend |
+| A03         | [#21](https://github.com/FlorianCramer/OpenWarnDE-school/issues/21) | offen; Labels/Milestone ausstehend |
+| D01         | [#22](https://github.com/FlorianCramer/OpenWarnDE-school/issues/22) | offen; Labels/Milestone ausstehend |
+| D02         | [#23](https://github.com/FlorianCramer/OpenWarnDE-school/issues/23) | offen; Labels/Milestone ausstehend |
+| D03         | [#24](https://github.com/FlorianCramer/OpenWarnDE-school/issues/24) | offen; Labels/Milestone ausstehend |
+| D04         | [#25](https://github.com/FlorianCramer/OpenWarnDE-school/issues/25) | offen; Labels/Milestone ausstehend |
 
 Nach Anlage verifizieren: 25 eindeutige Planungs-IDs, korrekte Label- und
 Milestone-Zuordnung und real verlinkte Abhängigkeiten. Bei schon existierenden
 Issues passende Nummern übernehmen statt Duplikate zu erzeugen.
+
