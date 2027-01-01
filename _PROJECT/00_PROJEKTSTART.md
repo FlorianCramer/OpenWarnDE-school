@@ -48,9 +48,9 @@ Zwischenabgabe M0 ist abgeschlossen. Keine rückdatierten Issues.
 | [03_SOFTWAREARCHITEKTUR.md](03_SOFTWAREARCHITEKTUR.md) | Zielarchitektur und verbindliche Modulgrenzen                      |
 | [04_CODEX_AUFTRAG.md](04_CODEX_AUFTRAG.md)             | Startauftrag für Codex; zunächst Repository-Setup und M1           |
 | [AGENTS.md](AGENTS.md)                                 | Dauerhafte Richtlinien für Codex (geladen über die Root-AGENTS.md) |
-| Lokale Schulquelle (nicht versioniert)                 | Schulische Vorgaben und Bewertung                                  |
-| Lokale Schulquelle (nicht versioniert)                 | Projektziel und 80-h-Plan                                          |
-| Lokale Schulquelle (nicht versioniert)                 | Abgegebene Architekturplanung, Anforderungen und Abnahme           |
+| `00_Arbeitsauftrag.md` (lokal)                         | Schulische Vorgaben und Bewertung                                  |
+| `01_Projektantrag.md` (lokal)                          | Projektziel und 80-h-Plan                                          |
+| `02_Analyse-Planung.md` (lokal)                        | Abgegebene Architekturplanung, Anforderungen und Abnahme           |
 
 ## Einstieg
 
