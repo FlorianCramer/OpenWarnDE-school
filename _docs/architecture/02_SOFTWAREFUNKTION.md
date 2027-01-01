@@ -6,18 +6,39 @@
 
 ## Anwendungsstatus
 
-Das Repository enthält derzeit keine Client-, Admin- oder Backend-Anwendung.
-Es gibt daher noch keine implementierten Produkt-Use-Cases, HTTP-Endpunkte,
-Fachservices, Datenbankzugriffe oder Laufzeit-Aufrufketten zu dokumentieren.
+Das Repository enthält technische Next.js-Einstiegspunkte für Client und Admin
+und einen serverseitigen HTTP-Endpunkt. Es gibt noch keine implementierten
+fachlichen Produkt-Use-Cases, Datenbankzugriffe oder Live-Provider-Aufrufe.
 Die geplanten Warnungs-, Karten-, Authentifizierungs- und Push-Abläufe stehen
 als Zielvorgaben in [`_PROJECT/03_SOFTWAREARCHITEKTUR.md`](../../_PROJECT/03_SOFTWAREARCHITEKTUR.md);
-sie werden hier nicht als aktuelle Softwarefunktion dargestellt.
+die Einstiegspunkte stellen diese Funktionen nicht als umgesetzt dar.
 
-## Vorhandener Ablauf: Repository formatieren
+## Vorhandener Ablauf: API-Health
 
-Derzeit ist `npm run format` der einzige definierte npm-Befehl, der Dateien im
-Repository bearbeitet. Das folgende Sequenzdiagramm zeigt diesen aktuellen
-Entwicklungswerkzeug-Ablauf.
+`GET /api/v1/health` antwortet mit HTTP 200 und dem Shared-Vertrag
+`{ "success": true, "data": { "status": "ok" } }`. Der Status belegt nur,
+dass der API-Prozess die Route ausführt; Firestore- oder FCM-Verfügbarkeit wird
+nicht behauptet.
+
+```mermaid
+sequenceDiagram
+  actor Caller as API-Aufrufer
+  participant Route as server/src/app/api/v1/health/route.ts
+  participant Shared as @openwarnde/shared
+  Caller->>Route: GET /api/v1/health
+  Route->>Shared: ApiSuccess<HealthData> typisieren
+  Route-->>Caller: 200 + { success: true, data: { status: "ok" } }
+```
+
+Ein Vitest-Test ruft den Route Handler auf und prüft Status und JSON-Payload.
+Die Root-Lint-Konfiguration weist außerdem Imports zwischen Browser-Apps und
+Server in den definierten Richtungen zurück.
+
+## Vorhandener Ablauf: Repository-Qualität und Formatierung
+
+`npm run format` formatiert unterstützte Repository-Dateien; `lint`,
+`typecheck`, `test` und `build` rufen die Workspace-Skripte auf. Das folgende
+Sequenzdiagramm zeigt den Formatierungsablauf.
 
 ```mermaid
 sequenceDiagram

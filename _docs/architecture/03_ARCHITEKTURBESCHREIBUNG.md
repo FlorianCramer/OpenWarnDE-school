@@ -6,11 +6,10 @@
 
 ## Aktueller Systemstand
 
-OpenWarnDE befindet sich im Meilenstein M1. Der aktuelle Repository-Stand ist
-eine technische und dokumentarische Grundlage. Er enthält noch keine
-Produktanwendung und keine fachlichen Module. Insbesondere gibt es noch keinen
-implementierten Kartenclient, keine Admin-Oberfläche, keine versionierte API,
-keine Backend-Services, keine Shared-Contracts und keine Firebase-Integration.
+OpenWarnDE befindet sich im Meilenstein M1. Der aktuelle Stand enthält npm-
+Workspaces, Next.js-Einstiegspunkte für Client, Admin und Server, plattform-
+neutrale Shared-Verträge und eine versionierte Health-Route. Es gibt noch keine
+fachlichen Produktabläufe, Firebase-Integration oder Live-Datenprovider.
 
 Die geplante Produktarchitektur ist im
 [`_PROJECT/03_SOFTWAREARCHITEKTUR.md`](../../_PROJECT/03_SOFTWAREARCHITEKTUR.md)
@@ -33,9 +32,8 @@ Die vorhandenen Dateien bilden diese Zuständigkeiten:
    Abhängigkeiten. `CODESTYLE.md` gibt projektweite Regeln für spätere
    Implementierung, Prüfung und Dokumentation vor.
 3. **GitHub-Vorlagen:** `.github/ISSUE_TEMPLATE/` und
-   `.github/pull_request_template.md` strukturieren die Erfassung geplanter
-   Aufgaben und Änderungen. Ein CI-Workflow ist im aktuellen Bestand nicht
-   vorhanden.
+   `.github/pull_request_template.md` strukturieren Aufgaben und Änderungen.
+   Ein CI-Workflow ist noch nicht vorhanden; er ist B04 zugeordnet.
 4. **Projektbezogene Agentenwerkzeuge:** `.codex/skills/graphify/SKILL.md`
    enthält die Graphify-Anleitung. `.codex/hooks.json` registriert den
    Graphify-Hook für Codex. Die acht Referenzdateien unter
@@ -43,31 +41,39 @@ Die vorhandenen Dateien bilden diese Zuständigkeiten:
    Löschungen ausgewiesen und wurden in B01 nicht verändert. Diese Dateien
    konfigurieren Entwicklungswerkzeuge und gehören nicht zu einer
    OpenWarnDE-Anwendung.
-5. **Root-Werkzeuge:** `package.json` definiert Prettier sowie die
-   Formatierungsbefehle. Es enthält aktuell keine Build-, Test-, Lint- oder
-   App-Startskripte. `package-lock.json` bindet die npm-Abhängigkeiten; die
-   installierte Laufzeitkopie liegt in `node_modules/`.
-6. **Private Quellen:** `_docs/_school/` ist eine lokale Ablage für
+5. **Root-Werkzeuge:** `package.json` definiert vier npm-Workspaces, Start-
+   kommandos für drei Next.js-Apps sowie Lint-, Typecheck-, Test-, Build- und
+   Formatierungsskripte. `package-lock.json` bindet die Abhängigkeiten.
+   ESLint verbietet Imports zwischen UI-Workspaces und Server in beide
+   Architektur-fremden Richtungen.
+6. **Laufzeit und Shared-Verträge:** `packages/shared/src/index.ts` definiert
+   die neutralen API-Erfolgs-/Fehlerformen und den Health-Status. `server/src/`
+   enthält den HTTP-Transport für Health und getrennte Typverträge für
+   Ingestion, Processing, Warnings und Notifications.
+7. **Private Quellen:** `_docs/_school/` ist eine lokale Ablage für
    unveränderte Schuloriginale. Ihr Inhalt ist keine öffentliche
    Architekturkomponente und darf nicht in Git oder generierte öffentliche
    Diagramme aufgenommen werden.
 
 ## Tatsächliche Abhängigkeitsrichtung
 
-Es gibt aktuell keine Produktcode-Imports und keine Modulabhängigkeiten zu
-analysieren. Die vorhandenen Beziehungen sind Konfigurations- und
-Dokumentationsverweise:
+Die aktuellen Laufzeitbeziehungen sind klein und explizit:
 
 - Root-`AGENTS.md` verweist auf `_PROJECT/AGENTS.md`, die Projektgrundlagen,
   `_docs/architecture/` und `CODESTYLE.md`.
 - README verlinkt auf Projektplanung und die Architektur- sowie Style-Dokumente.
 - Issue-Backlog und Codex-Auftrag verweisen auf die verbindliche
   Zielarchitektur.
-- `package.json` ruft Prettier für die Formatierungsbefehle auf.
+- `server/src/app/api/v1/health/route.ts` verwendet den `ApiSuccess`- und
+  `HealthData`-Vertrag aus `@openwarnde/shared`.
+- `client`, `admin` und `server` binden `@openwarnde/shared` über Workspace-
+  Abhängigkeiten ein; Next.js transpiliert das Paket über die App-Konfiguration.
+- `package.json` orchestriert die Workspace-Skripte; ESLint prüft die
+  Importgrenzen Client/Admin↔Server.
 - Der Graphify-Codex-Hook ruft `graphify hook-check` auf; die Installation
   meldet diesen Hook für Codex Desktop als absichtlichen No-op.
-- Es gibt derzeit keinen erzeugten `graphify-out/`-Graph und daher auch keine
-  nachgewiesenen Funktionsaufrufkanten oder Code-Communities.
+- Es gibt derzeit keinen erzeugten `graphify-out/`-Graph. Der einzelne Health-
+  Aufruf und der Shared-Import sind direkt im Quellcode überprüfbar.
 
 ## Dokumentations- und Änderungsregel
 

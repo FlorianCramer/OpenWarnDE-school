@@ -130,8 +130,19 @@ cd OpenWarnDE-school
 git switch master
 ```
 
-Application setup, dependencies, environment variables, and development
-commands will be documented during M1.
+The repository uses npm workspaces. Use Node.js 22.13 or later and install
+dependencies from the committed lockfile with `npm ci`. Start each local app
+from the repository root:
+
+```bash
+npm run dev:client # http://localhost:3000
+npm run dev:admin  # http://localhost:3001
+npm run dev:server # http://localhost:3002; health: /api/v1/health
+```
+
+Root quality commands are `npm run lint`, `npm run typecheck`, `npm test`,
+`npm run build`, and `npm run format`. Environment-specific setup and external
+service mocks are tracked separately in B03.
 
 The repository does not yet contain a completed application
 implementation.

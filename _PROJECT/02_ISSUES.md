@@ -96,16 +96,14 @@ vorgeschlagenen Struktur in einer kurzen ADR festhalten.
 - [x] Repository-Inventar, Ausgangscommit (falls vorhanden) und Wiederverwendung
       bzw. konkrete Zugriffsblocker dokumentiert.
 - [x] Client, Admin, Backend und geteilte Verträge haben klare Orte und Grenzen.
-- [x] AGENTS.md, _PROJECT/, README und Quellenablage korrekt berücksichtigt.
+- [x] AGENTS.md, \_PROJECT/, README und Quellenablage korrekt berücksichtigt.
 - [x] GitHub-Label-/Milestone-/Issue-Katalog ist bereit; bei freigegebenem
       Zugang tatsächlich synchronisiert, sonst explizit offen/blockiert.
 - [x] Kein Verlust von bestehender Git-Historie oder Nutzeränderungen.
 
 **Bearbeitungsstand (2027-01-01):** Die lokalen B01-Abnahmekriterien sind
-erfüllt und in `_docs/architecture/01_REPOSITORY.md` belegt. `npm run format`
-bleibt wegen `EPERM` beim bereits gelöschten Graphify-Referenzordner blockiert;
-die geänderten Dokumente wurden separat mit Prettier geprüft. GitHub-Issue #1
-bleibt offen; es gab keinen Commit, PR oder Remote-Schreibzugriff.
+erfüllt und in `_docs/architecture/01_REPOSITORY.md` belegt. PR #27 wurde in
+`master` gemergt; GitHub-Issue #1 bleibt offen und ist nicht per PR geschlossen.
 
 ### B02 – Workspace, Konfiguration, Modul- und API-Grundgerüst
 
@@ -121,13 +119,18 @@ keine externen Live-Integrationen. Definiere die API-Fehlerstruktur.
 
 **Abnahmekriterien:**
 
-- [ ] Einheitliche Konfiguration und nachvollziehbare App-/Modulgrenzen.
-- [ ] API-Health liefert einen echten definierten Status (keine vorgetäuschte
+- [x] Einheitliche Konfiguration und nachvollziehbare App-/Modulgrenzen.
+- [x] API-Health liefert einen echten definierten Status (keine vorgetäuschte
       Firestore-/FCM-Verfügbarkeit).
-- [ ] Shared-Paket enthält nur plattformneutrale Verträge, keine Server-Secrets.
-- [ ] Mindestens drei fachlich getrennte, tatsächlich genutzte Module spätestens
+- [x] Shared-Paket enthält nur plattformneutrale Verträge, keine Server-Secrets.
+- [x] Mindestens drei fachlich getrennte, tatsächlich genutzte Module spätestens
       in M2; in M1 sinnvolle Startpunkte und überprüfbare Importgrenzen.
-- [ ] Ein Test prüft mindestens die API-Basis oder einen zentralen Vertrag.
+- [x] Ein Test prüft mindestens die API-Basis oder einen zentralen Vertrag.
+
+**Bearbeitungsstand (2027-01-01):** Die lokalen B02-Abnahmekriterien sind auf
+Branch `chore/2-workspaces-api-foundation` umgesetzt und geprüft. `npm run lint`,
+`npm run typecheck`, `npm test` (1 Test) und `npm run build` (Client, Admin,
+Server) waren erfolgreich. GitHub-Issue #2 bleibt bis zum PR-Merge offen.
 
 ### B03 – Lokale Entwicklungsumgebung und Abhängigkeiten
 
@@ -401,7 +404,7 @@ Muss-Anforderungen und Sicherheit zuerst.
 
 ### Q05 – Testergebnisse konsolidieren (1 h, Phase 7.5)
 
-**Auftrag:** Tatsächliche Testnachweise in _docs/testing/ oder vorhandener
+**Auftrag:** Tatsächliche Testnachweise in \_docs/testing/ oder vorhandener
 Struktur zusammenführen.
 
 - [ ] Bestanden, fehlgeschlagen, blockiert und nicht ausgeführt klar getrennt.
