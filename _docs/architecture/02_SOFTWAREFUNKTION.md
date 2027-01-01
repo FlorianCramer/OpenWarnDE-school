@@ -38,7 +38,15 @@ Server in den definierten Richtungen zurück.
 
 `npm run format` formatiert unterstützte Repository-Dateien; `lint`,
 `typecheck`, `test` und `build` rufen die Workspace-Skripte auf. Das folgende
-Sequenzdiagramm zeigt den Formatierungsablauf.
+Sequenzdiagramm zeigt den Formatierungsablauf. `npm run dev` startet über
+`concurrently` die npm-Skripte `dev:client`, `dev:admin` und `dev:server`;
+`--kill-others` beendet die übrigen Entwicklungsserver, wenn einer endet.
+
+| App    | Port | Adresse                               |
+| ------ | ---: | ------------------------------------- |
+| Client | 3000 | `http://localhost:3000`               |
+| Admin  | 3001 | `http://localhost:3001`               |
+| Server | 3002 | `http://localhost:3002/api/v1/health` |
 
 ```mermaid
 sequenceDiagram

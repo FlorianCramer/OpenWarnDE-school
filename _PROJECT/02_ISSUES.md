@@ -145,12 +145,19 @@ M1 soll auch ohne produktive Credentials startbar sein.
 
 **Abnahmekriterien:**
 
-- [ ] Reproduzierbare Installation aus Lockfile und dokumentierter Node-Version.
-- [ ] Client, Admin und Server starten lokal; Health-Endpoint aufrufbar.
+- [x] Reproduzierbare Installation aus Lockfile und dokumentierter Node-Version.
+- [x] Client, Admin und Server starten lokal; Health-Endpoint aufrufbar.
 - [ ] .env.example enthält nur Platzhalter und relevante Variablen.
 - [ ] Fehlende externe Konfiguration verursacht klare Hinweise, keinen
       Crash der gesamten Basis und keine falsche Erfolgsmeldung.
 - [ ] Befehle und bekannte Setup-Einschränkungen in README dokumentiert.
+
+**Bearbeitungsstand (2027-01-01):** `npm run dev` startet Client, Admin und
+Server mit `concurrently`; der lokale Smoke-Test lieferte HTTP 200 für beide
+Web-Apps und den erwarteten Health-Payload. `npm ci` aus dem aktualisierten
+Lockfile war erfolgreich; Node.js `>=22.13.0` ist dokumentiert. Diese beiden
+B03-Kriterien sind in PR #28 teilweise vorgezogen. B03 bleibt offen, bis
+Env-Beispiele, Fehlerverhalten und vollständige Setup-Dokumentation geprüft sind.
 
 ### B04 – CI, Tests und Qualitäts-Gate
 

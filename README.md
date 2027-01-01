@@ -131,8 +131,16 @@ git switch master
 ```
 
 The repository uses npm workspaces. Use Node.js 22.13 or later and install
-dependencies from the committed lockfile with `npm ci`. Start each local app
-from the repository root:
+dependencies from the committed lockfile with `npm ci`. Start all three apps
+from the repository root with one command:
+
+```bash
+npm run dev
+```
+
+This starts the client, admin, and server together. Their ports are 3000, 3001,
+and 3002. The server health route is at `http://localhost:3002/api/v1/health`.
+Each app can also be started separately:
 
 ```bash
 npm run dev:client # http://localhost:3000

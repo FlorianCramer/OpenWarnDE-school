@@ -14,9 +14,11 @@ Ausgangsstand der B01-Arbeit: Commit
 `chore/1-repository-foundation`, Tracking-Branch
 `origin/chore/1-repository-foundation`. Das Remote lautet
 `https://github.com/FlorianCramer/OpenWarnDE-school.git`. Das Root-Lockfile ist
-`package-lock.json`; B02 ergänzt npm-Workspaces für `client/`, `admin/`,
-`server/` und `packages/shared/` sowie Root-Skripte für Lint, Typecheck, Tests,
-Build und Formatierung. Node.js `>=22.13.0` ist im Root-Manifest festgelegt.
+`package-lock.json`; der B02-Branch ergänzt npm-Workspaces für `client/`,
+`admin/`, `server/` und `packages/shared/` sowie Root-Skripte für den
+gemeinsamen App-Start, Lint, Typecheck, Tests, Build und Formatierung.
+`concurrently` startet die drei Entwicklungsserver zusammen. Node.js
+`>=22.13.0` ist im Root-Manifest festgelegt.
 
 Der aktuelle B02-Branch enthält Next.js-App-Einstiegspunkte für Client und
 Administration sowie einen Server mit `GET /api/v1/health`. Das sind technische
@@ -65,7 +67,7 @@ flowchart TB
     RootRules["AGENTS.md<br/>Root-Regeln und Architektur-Dokumentationspflicht"]
     Contributing["CONTRIBUTING.md<br/>Beitragsworkflow"]
     Readme["README.md<br/>Projektübersicht und Dokumentationslinks"]
-    Package["package.json + package-lock.json<br/>npm Workspaces / Qualitäts-Skripte"]
+    Package["package.json + package-lock.json<br/>npm Workspaces / concurrently / Qualität"]
     Client["client/<br/>Next.js Einstiegspunkt"]
     Admin["admin/<br/>Next.js Einstiegspunkt"]
     Server["server/<br/>Next.js API und Module"]

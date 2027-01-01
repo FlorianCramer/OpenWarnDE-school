@@ -41,9 +41,10 @@ Die vorhandenen Dateien bilden diese Zuständigkeiten:
    Löschungen ausgewiesen und wurden in B01 nicht verändert. Diese Dateien
    konfigurieren Entwicklungswerkzeuge und gehören nicht zu einer
    OpenWarnDE-Anwendung.
-5. **Root-Werkzeuge:** `package.json` definiert vier npm-Workspaces, Start-
-   kommandos für drei Next.js-Apps sowie Lint-, Typecheck-, Test-, Build- und
-   Formatierungsskripte. `package-lock.json` bindet die Abhängigkeiten.
+5. **Root-Werkzeuge:** `package.json` definiert vier npm-Workspaces, einen
+   gemeinsamen Start mit `concurrently`, einzelne App-Startkommandos sowie
+   Lint-, Typecheck-, Test-, Build- und Formatierungsskripte.
+   `package-lock.json` bindet die Abhängigkeiten.
    ESLint verbietet Imports zwischen UI-Workspaces und Server in beide
    Architektur-fremden Richtungen.
 6. **Laufzeit und Shared-Verträge:** `packages/shared/src/index.ts` definiert
@@ -68,6 +69,8 @@ Die aktuellen Laufzeitbeziehungen sind klein und explizit:
   `HealthData`-Vertrag aus `@openwarnde/shared`.
 - `client`, `admin` und `server` binden `@openwarnde/shared` über Workspace-
   Abhängigkeiten ein; Next.js transpiliert das Paket über die App-Konfiguration.
+- `npm run dev` nutzt `concurrently` für `dev:client`, `dev:admin` und
+  `dev:server` und beendet die übrigen Prozesse beim Ende eines Teilprozesses.
 - `package.json` orchestriert die Workspace-Skripte; ESLint prüft die
   Importgrenzen Client/Admin↔Server.
 - Der Graphify-Codex-Hook ruft `graphify hook-check` auf; die Installation
