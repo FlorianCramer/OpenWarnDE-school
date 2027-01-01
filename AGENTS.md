@@ -20,3 +20,14 @@ anzuwenden. Lies anschließend die zum Auftrag passenden Projektdateien.
 Einstieg: [Projektübersicht](_PROJECT/00_PROJEKTSTART.md) |
 [Issue-Backlog](_PROJECT/02_ISSUES.md) |
 [Codex-Auftrag](_PROJECT/04_CODEX_AUFTRAG.md).
+
+## GitHub-Branch-Regeln
+
+Für OpenWarnDE 2.0 ist `master` die Entwicklungsbasis und das Ziel aller
+Pull Requests. Der historische Branch `main` bleibt unangetastet; keine
+Änderungen, Merges, Löschungen, Umbenennungen oder Historienübernahmen.
+
+## Code-Formatierung
+
+Führe nach Änderungen `npm run format` aus, sofern das Skript vorhanden ist.
+
