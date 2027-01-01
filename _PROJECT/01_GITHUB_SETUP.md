@@ -315,4 +315,4 @@ Das aktive Repository-Ruleset `master` verhindert Branch-Löschung und Force-Pus
 
 Alle Issues #1–#25 sind offen, `FlorianCramer` zugewiesen und den vorgesehenen Meilensteinen M1–M5 zugeordnet. Die 18 Projektlabels existieren; alle Issues tragen ihre drei Soll-Labels. Titel und Beschreibungen aller Issues wurden encoding-bereinigt und per GitHub-Lesezugriff verifiziert. Kommentare, Status, Assignees, Milestones und Abhängigkeiten blieben erhalten.
 
-Der Zustand von M0 und das Vorhandensein eines bestehenden GitHub Projects ließen sich über die verfügbare Leseintegration nicht verifizieren. In dieser Bearbeitung wurde kein Project angelegt. `main` blieb unverändert. Der Setup-PR #26 bleibt offen und ungemergt.
+Der Zustand von M0 und das Vorhandensein eines bestehenden GitHub Projects ließen sich über die verfügbare Leseintegration nicht verifizieren. In dieser Bearbeitung wurde kein Project angelegt. `main` blieb unverändert. Setup-PR #26 wurde am 2027-01-01 in `master` gemergt.
