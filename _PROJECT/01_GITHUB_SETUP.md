@@ -309,10 +309,10 @@ Roadmap, benutzerdefiniertes Project-Feld oder Project-Automatisierung angelegt.
 - Schulische Originaldokumente bleiben lokal. Sie sind nicht Bestandteil
   öffentlicher Dateien oder Issue-/PR-Texte.
 
-Verifizierter GitHub-Stand am 2027-01-01 (Read-only-Abgleich): Repository ist öffentlich, Issues sind aktiv und `master` ist Default-Branch. Squash ist erlaubt; Merge-Commit und Rebase-Merge sind deaktiviert. Die automatische Löschung gemergter Head-Branches ist aktiviert.
+Verifizierter GitHub-Stand am 2027-01-01: Repository ist öffentlich, Issues sind aktiv und `master` ist Default-Branch. Squash ist erlaubt; Merge-Commit und Rebase-Merge sind deaktiviert. Die automatische Löschung gemergter Head-Branches ist aktiviert.
 
-Das aktive Repository-Ruleset `master` verhindert Branch-Löschung und Force-Pushes, fordert aber eine Review-Freigabe und erlaubt laut API Merge, Squash und Rebase. Damit weicht es von der vorgesehenen Einzelprojekt-Konfiguration ab. Die klassische Branch-Protection-API war für die verbundene GitHub-Integration nicht lesbar (HTTP 403). Diese manuelle Regel wurde nicht geändert.
+Das aktive Repository-Ruleset `master` verhindert Branch-Löschung und Force-Pushes, fordert aber eine Review-Freigabe und erlaubt laut API Merge, Squash und Rebase. Damit weicht es von der vorgesehenen Einzelprojekt-Konfiguration ab. Die klassische Branch-Protection-API war für die verbundene GitHub-Integration nicht lesbar (HTTP 403). Diese manuellen Regeln und Repository-Einstellungen wurden nicht geändert.
 
-Alle Issues #1–#25 sind offen, `FlorianCramer` zugewiesen und den vorgesehenen Meilensteinen M1–M5 zugeordnet. Die 18 Projektlabels existieren; Issue #1 trägt seine drei Soll-Labels, Issues #2–#25 tragen derzeit keine Projektlabels. Die Issue-Titel und -Beschreibungen enthalten Encoding-Schäden (alle 25 Beschreibungen; Titel #2, #4, #14, #15, #16 und #21). Korrekturen und fehlende Label-Zuordnungen wurden durch die automatische Freigabeprüfung für öffentliche GitHub-Schreibaktionen blockiert.
+Alle Issues #1–#25 sind offen, `FlorianCramer` zugewiesen und den vorgesehenen Meilensteinen M1–M5 zugeordnet. Die 18 Projektlabels existieren; alle Issues tragen ihre drei Soll-Labels. Titel und Beschreibungen aller Issues wurden encoding-bereinigt und per GitHub-Lesezugriff verifiziert. Kommentare, Status, Assignees, Milestones und Abhängigkeiten blieben erhalten.
 
-Der Zustand von M0 und das Vorhandensein eines bestehenden GitHub Projects ließen sich über die verfügbare Leseintegration nicht verifizieren. In dieser Bearbeitung wurde kein Project angelegt. `main` blieb unverändert.
+Der Zustand von M0 und das Vorhandensein eines bestehenden GitHub Projects ließen sich über die verfügbare Leseintegration nicht verifizieren. In dieser Bearbeitung wurde kein Project angelegt. `main` blieb unverändert. Der Setup-PR #26 bleibt offen und ungemergt.
