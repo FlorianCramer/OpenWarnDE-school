@@ -1,7 +1,4 @@
 # Keep submitted school source documents byte-for-byte unchanged.
 _docs/_school/**
-
-# Preserve the user's existing local package.json formatting change.
-package.json
 package-lock.json
 
