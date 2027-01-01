@@ -24,6 +24,10 @@ gemeinsamen App-Start, Lint, Typecheck, Tests, Build und Formatierung.
 Firebase-Emulator-Platzhalter für spätere Integrationen. Die aktuellen Apps
 lesen diese Werte nicht; für M1 ist keine `.env`-Datei erforderlich.
 
+`.github/workflows/ci.yml` installiert die festgelegten npm-Abhängigkeiten und
+führt Lint, Typecheck, Tests und Builds für Pull Requests nach `master` sowie
+Pushes auf `master` aus. Der Workflow benötigt nur Leserechte und keine Secrets.
+
 Der aktuelle B02-Branch enthält Next.js-App-Einstiegspunkte für Client und
 Administration sowie einen Server mit `GET /api/v1/health`. Das sind technische
 Startpunkte; Karten-, Admin- und Fachfunktionen sind noch nicht implementiert.

@@ -163,7 +163,9 @@ Firebase Admin configuration and credentials must remain server-side and must
 not be copied from production.
 
 Root quality commands are `npm run lint`, `npm run typecheck`, `npm test`,
-`npm run build`, and `npm run format`.
+`npm run build`, and `npm run format`. GitHub Actions runs the first four
+commands after `npm ci` on pull requests targeting `master` and pushes to
+`master`. The workflow uses read-only repository permissions and no secrets.
 
 The repository does not yet contain a completed application
 implementation.

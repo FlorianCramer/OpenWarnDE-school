@@ -74,6 +74,9 @@ Die aktuellen Laufzeitbeziehungen sind klein und explizit:
 - `.env.example` hält eine zukünftige öffentliche API-Basis-URL und lokale
   Firebase-Emulator-Platzhalter fest. Kein aktuelles App-Modul liest diese
   Werte; lokale Entwicklung benötigt daher keine externe Konfiguration.
+- `.github/workflows/ci.yml` führt nach `npm ci` Lint, Typecheck, Tests und
+  Build für PRs nach `master` und Pushes auf `master` aus. Der Workflow hat
+  ausschließlich Leserechte und benötigt keine Projektsecrets.
 - Firebase, FCM und Geocoding sind nicht integriert. Der Health-Endpunkt
   beschreibt nur den laufenden API-Prozess und keine Provider-Bereitschaft.
 - `package.json` orchestriert die Workspace-Skripte; ESLint prüft die

@@ -55,6 +55,15 @@ Emulator-Adressen sind Platzhalter für die späteren Firebase-Issues. Es läuft
 kein Emulator und es gibt noch keinen Firebase-, FCM- oder Geocoder-Adapter.
 Der Health-Aufruf bestätigt ausschließlich die Erreichbarkeit des Serverprozesses.
 
+## Vorhandener Ablauf: CI
+
+`.github/workflows/ci.yml` läuft für Pull Requests mit Ziel `master` und Pushes
+auf `master`. Auf einem Ubuntu-Runner werden Node.js 22.13.0 und die gesperrten
+Abhängigkeiten aus `package-lock.json` verwendet. Lint, Typecheck, Tests und
+Build laufen in dieser Reihenfolge. Der Workflow erhält ausschließlich
+`contents: read`; er verwendet keine Secrets, Firebase-Verbindungen oder
+Benachrichtigungsaufrufe.
+
 ```mermaid
 sequenceDiagram
   autonumber
