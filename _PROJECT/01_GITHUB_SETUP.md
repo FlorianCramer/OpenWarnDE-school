@@ -294,12 +294,12 @@ Die Projektverwaltung erfolgt ausschließlich über GitHub Issues, Labels und
 Milestones. Für dieses Repository wird ausdrücklich kein GitHub Project, Board,
 Roadmap, benutzerdefiniertes Project-Feld oder Project-Automatisierung angelegt.
 
-## 13. Repository-Setup für OpenWarnDE 2.0
+## 13. Zielkonfiguration und verifizierter Stand
 
-- Sichtbarkeit bleibt `public`; Issues sind aktiviert.
-- `master` ist der Default-Branch und wird gegen Force-Push und unbeabsichtigte
-  Löschung geschützt. Pull Requests zielen ausschließlich auf `master`.
-- Squash ist die bevorzugte Merge-Strategie; gemergte Feature-Branches werden
+- Ziel: Sichtbarkeit `public`; Issues aktiviert.
+- Ziel: `master` als Default-Branch, geschützt gegen Force-Push und unbeabsichtigte
+  Löschung. Pull Requests zielen ausschließlich auf `master`.
+- Ziel: Squash als einzige Merge-Strategie; gemergte Feature-Branches werden
   automatisch gelöscht.
 - Statusprüfungen werden erst nach Einrichtung und erfolgreichem Lauf der CI
   als erforderlich gesetzt.
@@ -308,4 +308,13 @@ Roadmap, benutzerdefiniertes Project-Feld oder Project-Automatisierung angelegt.
   Milestone und werden `FlorianCramer` zugewiesen.
 - Schulische Originaldokumente bleiben lokal. Sie sind nicht Bestandteil
   öffentlicher Dateien oder Issue-/PR-Texte.
+
+Verifizierter GitHub-Stand vor Abschluss dieses Setup-PRs: Repository ist
+öffentlich, Issues sind aktiv, `master` ist vorhanden, aber `main` ist noch der
+Default-Branch. Squash ist erlaubt; Merge-Commit und Rebase-Merge sind ebenfalls
+noch erlaubt. Branchschutz und automatische Branch-Löschung konnten nicht
+verifiziert oder konfiguriert werden. Die 25 Projekt-Issues sind offen und
+`FlorianCramer` zugewiesen; Labels und Milestones sind noch nicht angelegt bzw.
+zugewiesen. Die verbundene GitHub-Integration stellt für diese Einstellungen,
+Labels und Milestones keine Schreiboperationen bereit.
 
