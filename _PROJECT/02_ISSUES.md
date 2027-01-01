@@ -174,11 +174,20 @@ soweit freigegeben.
 
 **Abnahmekriterien:**
 
-- [ ] CI installiert gelockte Abhängigkeiten und führt alle vier Prüfungen aus.
-- [ ] Root-Befehle tatsächlich lokal ausgeführt; Ergebnisse festgehalten.
-- [ ] Keine produktiven Secrets/Push-Aufrufe im Workflow.
-- [ ] Ein repräsentativer Test vorhanden, nicht nur leeres Testskript.
-- [ ] CI-Zustand und ggf. fehlende Remote-Berechtigungen transparent.
+- [x] CI installiert gelockte Abhängigkeiten und führt alle vier Prüfungen aus.
+- [x] Root-Befehle tatsächlich lokal ausgeführt; Ergebnisse festgehalten.
+- [x] Keine produktiven Secrets/Push-Aufrufe im Workflow.
+- [x] Ein repräsentativer Test vorhanden, nicht nur leeres Testskript.
+- [x] CI-Zustand und ggf. fehlende Remote-Berechtigungen transparent.
+
+**Bearbeitungsstand (2027-01-01):** `.github/workflows/ci.yml` läuft für PRs
+nach `master` und Pushes auf `master`. `npm ci`, Lint, Typecheck, Test und Build
+bestanden lokal; der repräsentative Health-Route-Test bestand (1 Test). Der
+GitHub-Actions-Lauf [#1](https://github.com/FlorianCramer/OpenWarnDE-school/actions/runs/53207679964)
+für PR #30 und Commit `a43f5b3` ist ebenfalls erfolgreich. Der Workflow ist
+aktiv, verwendet keine Secrets oder produktiven Dienste und hat nur
+`contents: read`. Branchschutz wurde nicht geändert, da dafür keine gesonderte
+Freigabe vorliegt. Issue #4 bleibt bis zum Merge von PR #30 offen.
 
 ### M1-Gate
 
