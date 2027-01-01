@@ -27,7 +27,7 @@ Für OpenWarnDE 2.0 ist `master` die Entwicklungsbasis und das Ziel aller
 Pull Requests. Der historische Branch `main` bleibt unangetastet; keine
 Änderungen, Merges, Löschungen, Umbenennungen oder Historienübernahmen.
 
-## Code-Formatierung
+## Code Formatierung (muss immer ausgeführt werden nach Änderungen)
 
-Führe nach Änderungen `npm run format` aus, sofern das Skript vorhanden ist.
+Führe "npm run format" aus um den Code in das gewünchte Format zu bringen.
 
