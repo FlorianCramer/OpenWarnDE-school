@@ -1,5 +1,5 @@
 {
-  "name": "OpenWarnDE",
+  "name": "openwarnde",
   "version": "0.2.0",
   "private": true,
   "type": "module",
@@ -20,12 +20,36 @@
   "bugs": {
     "url": "https://github.com/FlorianCramer/OpenWarnDE-school/issues"
   },
-  "devDependencies": {
-    "prettier": "^3.4.0"
+  "engines": {
+    "node": ">=22.13.0"
   },
+  "workspaces": [
+    "client",
+    "admin",
+    "server",
+    "packages/shared"
+  ],
   "scripts": {
+    "dev": "concurrently --kill-others --names client,admin,server --prefix-colors blue,magenta,green npm:dev:client npm:dev:admin npm:dev:server",
+    "dev:client": "npm run dev --workspace @openwarnde/client",
+    "dev:admin": "npm run dev --workspace @openwarnde/admin",
+    "dev:server": "npm run dev --workspace @openwarnde/server",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "concurrently": "10.1.0",
+    "eslint": "10.17.0",
+    "globals": "16.5.0",
+    "prettier": "3.4.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
   },
   "keywords": [
     "OpenWarnDE",

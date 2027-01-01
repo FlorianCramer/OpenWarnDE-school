@@ -96,16 +96,14 @@ vorgeschlagenen Struktur in einer kurzen ADR festhalten.
 - [x] Repository-Inventar, Ausgangscommit (falls vorhanden) und Wiederverwendung
       bzw. konkrete Zugriffsblocker dokumentiert.
 - [x] Client, Admin, Backend und geteilte Verträge haben klare Orte und Grenzen.
-- [x] AGENTS.md, _PROJECT/, README und Quellenablage korrekt berücksichtigt.
+- [x] AGENTS.md, \_PROJECT/, README und Quellenablage korrekt berücksichtigt.
 - [x] GitHub-Label-/Milestone-/Issue-Katalog ist bereit; bei freigegebenem
       Zugang tatsächlich synchronisiert, sonst explizit offen/blockiert.
 - [x] Kein Verlust von bestehender Git-Historie oder Nutzeränderungen.
 
 **Bearbeitungsstand (2027-01-01):** Die lokalen B01-Abnahmekriterien sind
-erfüllt und in `_docs/architecture/01_REPOSITORY.md` belegt. `npm run format`
-bleibt wegen `EPERM` beim bereits gelöschten Graphify-Referenzordner blockiert;
-die geänderten Dokumente wurden separat mit Prettier geprüft. GitHub-Issue #1
-bleibt offen; es gab keinen Commit, PR oder Remote-Schreibzugriff.
+erfüllt und in `_docs/architecture/01_REPOSITORY.md` belegt. PR #27 wurde in
+`master` gemergt; GitHub-Issue #1 bleibt offen und ist nicht per PR geschlossen.
 
 ### B02 – Workspace, Konfiguration, Modul- und API-Grundgerüst
 
@@ -121,13 +119,18 @@ keine externen Live-Integrationen. Definiere die API-Fehlerstruktur.
 
 **Abnahmekriterien:**
 
-- [ ] Einheitliche Konfiguration und nachvollziehbare App-/Modulgrenzen.
-- [ ] API-Health liefert einen echten definierten Status (keine vorgetäuschte
+- [x] Einheitliche Konfiguration und nachvollziehbare App-/Modulgrenzen.
+- [x] API-Health liefert einen echten definierten Status (keine vorgetäuschte
       Firestore-/FCM-Verfügbarkeit).
-- [ ] Shared-Paket enthält nur plattformneutrale Verträge, keine Server-Secrets.
-- [ ] Mindestens drei fachlich getrennte, tatsächlich genutzte Module spätestens
+- [x] Shared-Paket enthält nur plattformneutrale Verträge, keine Server-Secrets.
+- [x] Mindestens drei fachlich getrennte, tatsächlich genutzte Module spätestens
       in M2; in M1 sinnvolle Startpunkte und überprüfbare Importgrenzen.
-- [ ] Ein Test prüft mindestens die API-Basis oder einen zentralen Vertrag.
+- [x] Ein Test prüft mindestens die API-Basis oder einen zentralen Vertrag.
+
+**Bearbeitungsstand (2027-01-01):** Die lokalen B02-Abnahmekriterien sind auf
+Branch `chore/2-workspaces-api-foundation` umgesetzt und geprüft. `npm run lint`,
+`npm run typecheck`, `npm test` (1 Test) und `npm run build` (Client, Admin,
+Server) waren erfolgreich. GitHub-Issue #2 bleibt bis zum PR-Merge offen.
 
 ### B03 – Lokale Entwicklungsumgebung und Abhängigkeiten
 
@@ -142,12 +145,19 @@ M1 soll auch ohne produktive Credentials startbar sein.
 
 **Abnahmekriterien:**
 
-- [ ] Reproduzierbare Installation aus Lockfile und dokumentierter Node-Version.
-- [ ] Client, Admin und Server starten lokal; Health-Endpoint aufrufbar.
+- [x] Reproduzierbare Installation aus Lockfile und dokumentierter Node-Version.
+- [x] Client, Admin und Server starten lokal; Health-Endpoint aufrufbar.
 - [ ] .env.example enthält nur Platzhalter und relevante Variablen.
 - [ ] Fehlende externe Konfiguration verursacht klare Hinweise, keinen
       Crash der gesamten Basis und keine falsche Erfolgsmeldung.
 - [ ] Befehle und bekannte Setup-Einschränkungen in README dokumentiert.
+
+**Bearbeitungsstand (2027-01-01):** `npm run dev` startet Client, Admin und
+Server mit `concurrently`; der lokale Smoke-Test lieferte HTTP 200 für beide
+Web-Apps und den erwarteten Health-Payload. `npm ci` aus dem aktualisierten
+Lockfile war erfolgreich; Node.js `>=22.13.0` ist dokumentiert. Diese beiden
+B03-Kriterien sind in PR #28 teilweise vorgezogen. B03 bleibt offen, bis
+Env-Beispiele, Fehlerverhalten und vollständige Setup-Dokumentation geprüft sind.
 
 ### B04 – CI, Tests und Qualitäts-Gate
 
@@ -401,7 +411,7 @@ Muss-Anforderungen und Sicherheit zuerst.
 
 ### Q05 – Testergebnisse konsolidieren (1 h, Phase 7.5)
 
-**Auftrag:** Tatsächliche Testnachweise in _docs/testing/ oder vorhandener
+**Auftrag:** Tatsächliche Testnachweise in \_docs/testing/ oder vorhandener
 Struktur zusammenführen.
 
 - [ ] Bestanden, fehlgeschlagen, blockiert und nicht ausgeführt klar getrennt.

@@ -14,26 +14,29 @@ Ausgangsstand der B01-Arbeit: Commit
 `chore/1-repository-foundation`, Tracking-Branch
 `origin/chore/1-repository-foundation`. Das Remote lautet
 `https://github.com/FlorianCramer/OpenWarnDE-school.git`. Das Root-Lockfile ist
-`package-lock.json`; `package.json` enthält derzeit Prettier sowie `format` und
-`format:check`, aber keine App-, Test-, Lint- oder Build-Skripte.
+`package-lock.json`; der B02-Branch ergänzt npm-Workspaces für `client/`,
+`admin/`, `server/` und `packages/shared/` sowie Root-Skripte für den
+gemeinsamen App-Start, Lint, Typecheck, Tests, Build und Formatierung.
+`concurrently` startet die drei Entwicklungsserver zusammen. Node.js
+`>=22.13.0` ist im Root-Manifest festgelegt.
 
-Im aktuellen Branch gibt es noch keinen Produktcode und keine Verzeichnisse
-`client/`, `admin/`, `server/` oder `packages/`. Das ist der dokumentierte
-Ausgangsstand für B02, keine Behauptung, dass solche Module bereits
-implementiert sind. Für die spätere Struktur gelten die Zielpfade in
+Der aktuelle B02-Branch enthält Next.js-App-Einstiegspunkte für Client und
+Administration sowie einen Server mit `GET /api/v1/health`. Das sind technische
+Startpunkte; Karten-, Admin- und Fachfunktionen sind noch nicht implementiert.
+Die Verantwortlichkeiten richten sich nach
 [`_PROJECT/03_SOFTWAREARCHITEKTUR.md`](../../_PROJECT/03_SOFTWAREARCHITEKTUR.md):
 
-| Zielort            | Verantwortung und Grenze                                                                                                       |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
-| `client/`          | Öffentliche Kartenoberfläche und nutzerinitiierte Funktionen; keine Server- oder Admin-SDK-Imports.                            |
-| `admin/`           | Verwaltungsoberfläche; geschützte Fachzugriffe ausschließlich über die versionierte API.                                       |
-| `server/`          | Versionierte HTTP-Routen, Guards, Anwendungsfälle und Infrastrukturadapter im modularen Monolithen; keine UI-Imports.          |
-| `packages/shared/` | Plattformneutrale, JSON-kompatible öffentliche DTOs und Verträge; keine Firebase-Modelle, Secrets oder Laufzeitabhängigkeiten. |
+| Zielort            | Verantwortung und Grenze                                                                         |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| `client/`          | Next.js-App-Startpunkt auf Port 3000; keine Server- oder Admin-Imports.                          |
+| `admin/`           | Next.js-App-Startpunkt auf Port 3001; Fachzugriffe sollen über die versionierte API laufen.      |
+| `server/`          | Next.js Node-Server auf Port 3002, Health-Route und Verträge für Fachmodule; keine UI-Imports.   |
+| `packages/shared/` | Plattformneutrale API-Erfolgs-/Fehler- und Health-Verträge; keine Firebase-Modelle oder Secrets. |
 
-Fachmodule im Server verwenden andere Module nur über öffentliche Verträge.
-Route Handler bleiben Transportgrenzen; Fachlogik und Datenzugriff liegen in
-Services beziehungsweise passenden Adaptern. Die Ordner werden erst mit B02
-und tatsächlich benötigtem Code angelegt, nicht als leere Platzhalter.
+Die Server-Startpunkte `ingestion`, `processing`, `warnings` und `notifications`
+definieren getrennte TypeScript-Verträge ohne Live-Provider. ESLint verbietet
+Browser-zu-Server- und Server-zu-UI-Imports. `packages/shared` wird von allen
+drei App-Workspaces als Paketabhängigkeit eingebunden.
 
 Der lokale Git-Verweis `origin/HEAD` zeigt auf `main`; GitHub bestätigt per
 Repository-Lesezugriff `master` als Default-Branch. Der lokale Verweis ist damit
@@ -64,7 +67,11 @@ flowchart TB
     RootRules["AGENTS.md<br/>Root-Regeln und Architektur-Dokumentationspflicht"]
     Contributing["CONTRIBUTING.md<br/>Beitragsworkflow"]
     Readme["README.md<br/>Projektübersicht und Dokumentationslinks"]
-    Package["package.json + package-lock.json<br/>npm / Prettier"]
+    Package["package.json + package-lock.json<br/>npm Workspaces / concurrently / Qualität"]
+    Client["client/<br/>Next.js Einstiegspunkt"]
+    Admin["admin/<br/>Next.js Einstiegspunkt"]
+    Server["server/<br/>Next.js API und Module"]
+    Shared["packages/shared/<br/>öffentliche DTOs"]
     Prettier[".prettierrc + .prettierignore"]
     Gitignore[".gitignore<br/>Ausschlüsse und lokale Dateien"]
     License["LICENSE.md"]
@@ -96,7 +103,6 @@ flowchart TB
       GraphifyHook["hooks.json<br/>Graphify PreToolUse hook-check"]
     end
 
-    MissingApps["client/ · admin/ · server/ · packages/<br/>aktuell nicht vorhanden"]
   end
 
   RootRules --> ProjectRules
@@ -117,8 +123,11 @@ flowchart TB
   CodexOrder --> Issues
   CodexOrder --> TargetArchitecture
   Package --> Prettier
+  Client --> Shared
+  Admin --> Shared
+  Server --> Shared
   GraphifyHook --> GraphifySkill
-  GraphifySkill -. "Analysewerkzeug; aktuell kein Projektgraph" .-> MissingApps
+  GraphifySkill -. "Analysewerkzeug; aktuell kein Projektgraph" .-> Server
   SchoolSources -. "lokal geschützt; ausgeschlossen aus öffentlichen Artefakten" .-> Docs
 ```
 
@@ -133,9 +142,10 @@ flowchart TB
 | `_docs/_school/`         | Private lokale Originalquellen, sofern vorhanden. Sie sind unverändert zu erhalten und dürfen nicht in öffentliche Artefakte aufgenommen werden. |
 | `.github/`               | Issue-Vorlagen und Pull-Request-Vorlage. Ein CI-Workflow ist aktuell nicht vorhanden.                                                            |
 | `.codex/`                | Projektbezogene Graphify-Skill, Referenzen und Hook-Konfiguration; keine Anwendungslaufzeit.                                                     |
-| `package.json`           | Privates npm-Paket mit Prettier und `format`/`format:check`. Es gibt keine Anwendungs-, Test-, Lint- oder Build-Skripte.                         |
+| `package.json`           | npm-Workspace-Root mit Start-, Lint-, Typecheck-, Test-, Build- und Formatierungsskripten; `package-lock.json` bindet Abhängigkeiten.            |
 | `.git/`, `node_modules/` | Lokale Git-Metadaten bzw. installierte npm-Abhängigkeiten; keine fachlichen Module.                                                              |
 
-Die Verzeichnisse `client/`, `admin/`, `server/` und `packages/` existieren im
-aktuellen Arbeitsstand nicht. Die verbindliche Zielstruktur und fachlichen
-Grenzen stehen in [`_PROJECT/03_SOFTWAREARCHITEKTUR.md`](../../_PROJECT/03_SOFTWAREARCHITEKTUR.md).
+Es gibt noch keinen CI-Workflow. B04 ist dafür zuständig. Die vorhandenen
+Einstiegspunkte sind keine fertigen Produktanwendungen. Die verbindlichen
+fachlichen Grenzen stehen in
+[`_PROJECT/03_SOFTWAREARCHITEKTUR.md`](../../_PROJECT/03_SOFTWAREARCHITEKTUR.md).
