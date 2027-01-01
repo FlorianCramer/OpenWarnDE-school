@@ -1,0 +1,59 @@
+name: Project task
+description: Plan infrastructure, quality, maintenance, or other project work.
+title: '[PLAN-ID] '
+labels:
+  - 'type:chore'
+assignees:
+  - FlorianCramer
+body:
+  - type: input
+    id: context
+    attributes:
+      label: Project context and goal
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement references
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Work description and non-goals
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: '- [ ] Verifiable result'
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link prerequisite issues using real GitHub issue numbers.
+    validations:
+      required: true
+  - type: input
+    id: effort
+    attributes:
+      label: Planned effort
+      placeholder: 'e.g. 1 h'
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: Quality assurance and test evidence
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Technical decisions, deviations, and limitations
+    validations:
+      required: true

@@ -1,34 +1,34 @@
 {
-    "name": "OpenWarnDE",
-    "version": "0.2.0",
-    "private": true,
-    "type": "module",
-    "author": {
-        "name": "Flo",
-        "email": "cramerflorian057@gmail.com",
-        "url": "https://floriancramer.github.io/"
-    },
-    "license": "MIT",
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/FlorianCramer/OpenWarnDE-school.git"
-    },
-    "funding": {
-        "type": "github",
-        "url": "https://github.com/FlorianCramer/OpenWarnDE-school"
-    },
-    "bugs": {
-        "url": "https://github.com/FlorianCramer/OpenWarnDE-school/issues"
-    },
-    "devDependencies": {
-        "prettier": "^3.4.0"
-    },
-    "scripts": {
-        "format": "prettier --write .",
-        "format:check": "prettier --check ."
-    },
-    "keywords": [
-        "OpenWarnDE",
-        "OWDE2.0"
-    ]
+  "name": "OpenWarnDE",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "author": {
+    "name": "Flo",
+    "email": "cramerflorian057@gmail.com",
+    "url": "https://floriancramer.github.io/"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FlorianCramer/OpenWarnDE-school.git"
+  },
+  "funding": {
+    "type": "github",
+    "url": "https://github.com/FlorianCramer/OpenWarnDE-school"
+  },
+  "bugs": {
+    "url": "https://github.com/FlorianCramer/OpenWarnDE-school/issues"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "keywords": [
+    "OpenWarnDE",
+    "OWDE2.0"
+  ]
 }

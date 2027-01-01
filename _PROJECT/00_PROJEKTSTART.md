@@ -41,29 +41,30 @@ Zwischenabgabe M0 ist abgeschlossen. Keine rückdatierten Issues.
 
 ## Dateien
 
-| Datei                                                           | Verwendung                                                         |
-| --------------------------------------------------------------- | ------------------------------------------------------------------ |
-| [01_GITHUB_SETUP.md](01_GITHUB_SETUP.md)                        | Labels, Milestones, Regeln, Issue-/PR-Ablauf                       |
-| [02_ISSUES.md](02_ISSUES.md)                                    | Umsetzungsaufträge mit Schätzungen und Abnahmekriterien            |
-| [03_SOFTWAREARCHITEKTUR.md](03_SOFTWAREARCHITEKTUR.md)          | Zielarchitektur und verbindliche Modulgrenzen                      |
-| [04_CODEX_AUFTRAG.md](04_CODEX_AUFTRAG.md)                      | Startauftrag für Codex; zunächst Repository-Setup und M1           |
-| [AGENTS.md](AGENTS.md)                                          | Dauerhafte Richtlinien für Codex (geladen über die Root-AGENTS.md) |
-| [00_Arbeitsauftrag.md](../_docs/_school/00_Arbeitsauftrag.md)   | Schulische Vorgaben und Bewertung                                  |
-| [01_Projektantrag.md](../_docs/_school/01_Projektantrag.md)     | Projektziel und 80-h-Plan                                          |
-| [02_Analyse-Planung.md](../_docs/_school/02_Analyse-Planung.md) | Abgegebene Architekturplanung, Anforderungen und Abnahme           |
+| Datei                                                  | Verwendung                                                         |
+| ------------------------------------------------------ | ------------------------------------------------------------------ |
+| [01_GITHUB_SETUP.md](01_GITHUB_SETUP.md)               | Labels, Milestones, Regeln, Issue-/PR-Ablauf                       |
+| [02_ISSUES.md](02_ISSUES.md)                           | Umsetzungsaufträge mit Schätzungen und Abnahmekriterien            |
+| [03_SOFTWAREARCHITEKTUR.md](03_SOFTWAREARCHITEKTUR.md) | Zielarchitektur und verbindliche Modulgrenzen                      |
+| [04_CODEX_AUFTRAG.md](04_CODEX_AUFTRAG.md)             | Startauftrag für Codex; zunächst Repository-Setup und M1           |
+| [AGENTS.md](AGENTS.md)                                 | Dauerhafte Richtlinien für Codex (geladen über die Root-AGENTS.md) |
+| `00_Arbeitsauftrag.md` (lokal)                         | Schulische Vorgaben und Bewertung                                  |
+| `01_Projektantrag.md` (lokal)                          | Projektziel und 80-h-Plan                                          |
+| `02_Analyse-Planung.md` (lokal)                        | Abgegebene Architekturplanung, Anforderungen und Abnahme           |
 
 ## Einstieg
 
 1. Inhalte des Pakets in den Root des vorgesehenen Repositories übernehmen; vorhandene
    Dateien vorher vergleichen. Das Paket enthält keinen Implementierungscode.
-2. Repository-Sichtbarkeit prüfen. Die schulischen Originale enthalten personenbezogene
-   Angaben. Sie dürfen nur in einem entsprechend zugriffsgeschützten Repository
-   liegen oder lokal gehalten werden. Für öffentliche Repositories erst eine
-   ausdrücklich freigegebene, anonymisierte Kopie bereitstellen; nicht versehentlich
-   in der Git-Historie veröffentlichen.
+2. Repository-Sichtbarkeit prüfen. Schulische Originale bleiben lokal und sind
+   durch `.gitignore` vom Tracking ausgeschlossen. Für öffentliche Inhalte nur
+   ausdrücklich freigegebene, anonymisierte Fassungen verwenden. Bereits in
+   der Historie veröffentlichte Inhalte lassen sich durch eine normale Dateientfernung
+   nicht aus alten Commits entfernen.
 3. Codex das Repository zuweisen und den Auftrag aus `04_CODEX_AUFTRAG.md` starten.
 4. GitHub-Metadaten nach `01_GITHUB_SETUP.md` einrichten und echte Nummern des
-   Issue-Backlogs zuordnen. Zunächst M1 bearbeiten.
+   Issue-Backlogs zuordnen. `master` ist die Entwicklungsbasis; `main` bleibt
+   unverändert. Zunächst M1 bearbeiten.
 5. M1 anhand seiner Abschlusskriterien prüfen. Danach M2 separat starten.
    Während der Entwicklung Entscheidungen, Problemlösungen und Testnachweise
    aufzeichnen; die formale Dokumentation folgt später.

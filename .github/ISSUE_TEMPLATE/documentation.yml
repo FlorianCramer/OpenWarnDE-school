@@ -1,0 +1,53 @@
+name: Documentation
+description: Plan or correct project documentation.
+title: '[DOCS] '
+labels:
+  - 'type:docs'
+assignees:
+  - FlorianCramer
+body:
+  - type: input
+    id: context
+    attributes:
+      label: Project context and audience
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement or source references
+    validations:
+      required: true
+  - type: textarea
+    id: work
+    attributes:
+      label: Documentation change
+      description: Describe the content and any exclusions. Do not paste private school sources.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: '- [ ] Content is accurate, understandable, and current'
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and planned effort
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: Review and test evidence
+      description: Explain how links, commands, examples, or rendered content will be checked.
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Technical decisions, deviations, and limitations
+    validations:
+      required: true

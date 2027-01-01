@@ -1,0 +1,64 @@
+name: Bug report
+description: Report a reproducible defect.
+title: '[BUG] '
+labels:
+  - 'type:bug'
+assignees:
+  - FlorianCramer
+body:
+  - type: markdown
+    attributes:
+      value: 'Do not include secrets, personal data, exact user locations, or private logs.'
+  - type: input
+    id: context
+    attributes:
+      label: Project context and affected issue or requirement
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant browser, device, and version details without personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: '- [ ] Defect is fixed and regression is checked'
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies and planned effort
+      description: Link prerequisite issues and estimate effort, or write None where applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: Test evidence
+      description: State the reproduction evidence and checks expected or actually run.
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Decisions, deviations, and limitations
+      description: Record relevant technical choices and remaining constraints.
+    validations:
+      required: true

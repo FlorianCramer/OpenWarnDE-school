@@ -1,0 +1,4 @@
+# Keep submitted school source documents byte-for-byte unchanged.
+_docs/_school/**
+package-lock.json
+

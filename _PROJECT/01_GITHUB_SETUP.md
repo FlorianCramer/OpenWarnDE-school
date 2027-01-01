@@ -7,22 +7,26 @@ GitHub dient als nachvollziehbarer Nachweis des Projektprozesses. Jede fachliche
 Prüfergebnissen zuordenbar. Der Projektbearbeiter arbeitet allein; die Regeln
 sollen Qualität sichern, nicht unnötige Bürokratie erzeugen.
 
-Dieses Dokument ist ein Setup-Auftrag. Es wurden noch keine Einstellungen,
-Issues, Labels oder Milestones live in GitHub angelegt.
+Dieses Dokument definiert das Repository-Setup und die laufende
+Projektverwaltung. Der aktuelle Stand und echte GitHub-IDs sind im
+Issue-Mapping in `02_ISSUES.md` zu erfassen.
 
 ## 2. Repository-Basis
 
 - Bestehendes Repository und Git-Historie zuerst prüfen: Remote, Default-Branch,
   offene PRs, bestehende Issues, Labels, Milestones, Worktree, Lockfile und
   vorhandene Workflows. Keine unüberlegte Neuinitialisierung und keine Löschung.
-- `main` als Zielbranch verwenden, sofern nicht bereits ein sinnvoller
-  Default-Branch existiert. Eine Umbenennung nur nach abgestimmter Migration.
+- `master` ist Entwicklungs- und PR-Zielbranch. `main` ist ein unabhängiger
+  historischer Testbranch und bleibt vollständig unverändert.
+- Keine Commits, Pushes, Merges, Löschungen oder Umbenennungen auf `main`;
+  keine Zusammenführung der Historien. Arbeitsbranches ausschließlich von
+  `master` ableiten.
 - Issues aktivieren. Zugriff auf schulische Originaldokumente beschränken, da
   diese personenbezogene Daten enthalten. Keine persönlichen Angaben in Issues,
   Commits, PRs oder Logs. Öffentliches Repository erst nach Freigabe bereinigter
   Inhalte; bereits publizierte sensible Daten als Sicherheitsvorfall behandeln.
-- Ergänzen: README (Zweck, Entwicklungsbefehle, Projektstatus), .gitignore,
-  AGENTS.md, _PROJECT/, _docs/_school/ (nur bei passender Sichtbarkeit),
+- Ergänzen: README (Zweck, aktueller Umfang und Projektstatus), .gitignore,
+  AGENTS.md, _PROJECT/ (Schuloriginale bleiben lokal und unveröffentlicht),
   .github/ISSUE_TEMPLATE/, .github/pull_request_template.md.
 - Lizenz nicht eigenmächtig festlegen oder ändern; vorhandene Lizenz sowie
   Rechte an übernommenen Komponenten und Kartenattribution beachten.
@@ -66,14 +70,14 @@ Statussystem über Labels pflegen.
 
 ## 4. Meilensteine
 
-| GitHub-Titel (exakt)             | Phase | Aufwand | Ziel/Zustand                                                                                                                             |
-| -------------------------------- | ----- | ------: | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| M0 - Analyse und Planung         | 1–4   |    30 h | Bereits abgegeben; nur als historischer Meilenstein anlegen, wenn sinnvoll; anschließend schließen. Keine fiktiven rückdatierten Issues. |
-| M1 - Technische Projektgrundlage | 5     |     6 h | **Aktuell.** Repo, Modulgerüst, Entwicklungsumgebung und CI sind nutzbar.                                                                |
-| M2 - MVP-Implementierung         | 6     |    22 h | F01–F08 lauffähig; Soll-Anforderungen soweit geplant nachweisen.                                                                         |
-| M3 - Qualitätssicherung          | 7     |     6 h | Testfälle, automatisierte/manuelle Tests, Fehlerbehebung, Protokolle.                                                                    |
-| M4 - Abnahme und Korrekturen     | 8     |     4 h | Abnahmekriterien geprüft, Korrekturen erneut getestet, Abweichungen offen dokumentiert.                                                  |
-| M5 - Projektdokumentation        | 9     |    12 h | End-User-, Entwickler- und Schulprojektdokumentation mit echten Nachweisen.                                                              |
+| GitHub-Titel (exakt)             | Phase | Aufwand | Ziel/Zustand                                                                                         |
+| -------------------------------- | ----- | ------: | ---------------------------------------------------------------------------------------------------- |
+| M0 - Analyse und Planung         | 1–4   |    30 h | Abgegeben; Meilenstein als abgeschlossen dokumentieren, ohne rückwirkende Issues oder Zeitnachweise. |
+| M1 - Technische Projektgrundlage | 5     |     6 h | **Aktuell.** Repo, Modulgerüst, Entwicklungsumgebung und CI sind nutzbar.                            |
+| M2 - MVP-Implementierung         | 6     |    22 h | F01–F08 lauffähig; Soll-Anforderungen soweit geplant nachweisen.                                     |
+| M3 - Qualitätssicherung          | 7     |     6 h | Testfälle, automatisierte/manuelle Tests, Fehlerbehebung, Protokolle.                                |
+| M4 - Abnahme und Korrekturen     | 8     |     4 h | Abnahmekriterien geprüft, Korrekturen erneut getestet, Abweichungen offen dokumentiert.              |
+| M5 - Projektdokumentation        | 9     |    12 h | End-User-, Entwickler- und Schulprojektdokumentation mit echten Nachweisen.                          |
 
 Keine erfundenen Terminangaben. M1–M5 zunächst offen; nur M1 in Bearbeitung.
 Meilenstein-Fälligkeiten durch den Projektbearbeiter anhand des bestätigten
@@ -136,8 +140,9 @@ Prüfnachweis enthalten. Keine vertraulichen Logdaten einfügen.
 
 ## 6. Branch- und Commit-Strategie
 
-Leichtgewichtiges GitHub Flow: ein kurzlebiger Branch pro Issue, `main` bleibt
-möglichst jederzeit buildbar. Kein langlebiger develop-Branch ohne konkreten Nutzen.
+Leichtgewichtiger GitHub Flow: ein kurzlebiger Branch pro Issue, `master` bleibt
+möglichst jederzeit buildbar. `main` bleibt historisch und unangetastet. Kein
+langlebiger develop-Branch ohne konkreten Nutzen.
 
 | Zweck         | Branch-Beispiel               |
 | ------------- | ----------------------------- |
@@ -166,7 +171,7 @@ Refs #125
 - Ein Commit umfasst einen abgeschlossenen, nachvollziehbaren Änderungsschritt.
   Bei Migrationen z. B. mechanische Übernahme von fachlichen Änderungen trennen.
 - Vor Commit: Diff, Status, Secrets prüfen; nur passende Dateien stagen.
-- Keine WIP-/Debug-Commits in main, keine „update“, „fix stuff“ oder leeren
+- Keine WIP-/Debug-Commits in `master`, keine „update“, „fix stuff“ oder leeren
   Nachweis-Commits. Nicht für jede einzelne Datei künstlich committen.
 - Keine fremde Historie umschreiben, keine Backdating- oder Force-Push-Aktionen.
   KI-Unterstützung wahrheitsgemäß kennzeichnen, falls für das Schulprojekt
@@ -179,7 +184,7 @@ Refs #125
 ## 7. Pull Requests und lineare Historie
 
 1. Issue auswählen, Abhängigkeiten prüfen, ggf. Bearbeitungsstatus setzen.
-2. Von aktuellem main Issue-Branch erstellen, Funktion und Tests implementieren.
+2. Von aktuellem `master` Issue-Branch erstellen, Funktion und Tests implementieren.
 3. Lokale Prüfungen ausführen, nachvollziehbare Commits erstellen.
 4. PR mit Conventional-Commit-Titel und echter Issue-Verknüpfung öffnen.
    `Closes #123` nur wenn der PR das vollständige Issue erfüllt. Ansonsten
@@ -187,9 +192,9 @@ Refs #125
    den Default-Branch bzw. nach zusätzlicher manueller Abnahme.
 5. CI und eigene Diff-Review durchführen. Falls keine zweite Person beteiligt
    ist, dies als Selbstprüfung benennen; keine zweite Review vortäuschen.
-6. Nutzerfreigabe einholen, PR als **Squash Merge** in main integrieren.
+6. Nutzerfreigabe einholen, PR als **Squash Merge** in `master` integrieren.
    PR-Titel als sprechenden Squash-Commit-Titel verwenden; Issue-Referenz und
-   relevante Entscheidung im Body behalten. So bleibt main linear und pro
+   relevante Entscheidung im Body behalten. So bleibt `master` linear und pro
    Issue nachvollziehbar; Details befinden sich im PR-Verlauf. Feature-Branch
    nach Merge löschen (nicht offene Arbeitsbranches).
 7. Issue und Milestone überprüfen, Nachweise ergänzen. Teilweise umgesetzte
@@ -282,3 +287,32 @@ Freigabe. Ein Tag ist ein technischer Stand, kein Ersatz für die schulische Abn
 - [ ] CI eingerichtet und Schutzregeln nach erfolgreichem Lauf geprüft.
 - [ ] Merge-Strategie und Freigabeprozess festgelegt.
 - [ ] M0 als abgegeben dokumentiert; keine fiktive historische Aktivität.
+
+## 12. Projektverwaltung
+
+Die Projektverwaltung erfolgt ausschließlich über GitHub Issues, Labels und
+Milestones. Für dieses Repository wird ausdrücklich kein GitHub Project, Board,
+Roadmap, benutzerdefiniertes Project-Feld oder Project-Automatisierung angelegt.
+
+## 13. Zielkonfiguration und verifizierter Stand
+
+- Ziel: Sichtbarkeit `public`; Issues aktiviert.
+- Ziel: `master` als Default-Branch, geschützt gegen Force-Push und unbeabsichtigte
+  Löschung. Pull Requests zielen ausschließlich auf `master`.
+- Ziel: Squash als einzige Merge-Strategie; gemergte Feature-Branches werden
+  automatisch gelöscht.
+- Statusprüfungen werden erst nach Einrichtung und erfolgreichem Lauf der CI
+  als erforderlich gesetzt.
+- Projekt-Issues tragen einen Planungs-ID, vollen Auftrag, Anforderungen,
+  Aufwand, Abhängigkeiten, Abnahmekriterien, Qualitätssicherung, Labels und
+  Milestone und werden `FlorianCramer` zugewiesen.
+- Schulische Originaldokumente bleiben lokal. Sie sind nicht Bestandteil
+  öffentlicher Dateien oder Issue-/PR-Texte.
+
+Verifizierter GitHub-Stand am 2027-01-01: Repository ist öffentlich, Issues sind aktiv und `master` ist Default-Branch. Squash ist erlaubt; Merge-Commit und Rebase-Merge sind deaktiviert. Die automatische Löschung gemergter Head-Branches ist aktiviert.
+
+Das aktive Repository-Ruleset `master` verhindert Branch-Löschung und Force-Pushes, fordert aber eine Review-Freigabe und erlaubt laut API Merge, Squash und Rebase. Damit weicht es von der vorgesehenen Einzelprojekt-Konfiguration ab. Die klassische Branch-Protection-API war für die verbundene GitHub-Integration nicht lesbar (HTTP 403). Diese manuellen Regeln und Repository-Einstellungen wurden nicht geändert.
+
+Alle Issues #1–#25 sind offen, `FlorianCramer` zugewiesen und den vorgesehenen Meilensteinen M1–M5 zugeordnet. Die 18 Projektlabels existieren; alle Issues tragen ihre drei Soll-Labels. Titel und Beschreibungen aller Issues wurden encoding-bereinigt und per GitHub-Lesezugriff verifiziert. Kommentare, Status, Assignees, Milestones und Abhängigkeiten blieben erhalten.
+
+Der Zustand von M0 und das Vorhandensein eines bestehenden GitHub Projects ließen sich über die verfügbare Leseintegration nicht verifizieren. In dieser Bearbeitung wurde kein Project angelegt. `main` blieb unverändert. Der Setup-PR #26 bleibt offen und ungemergt.

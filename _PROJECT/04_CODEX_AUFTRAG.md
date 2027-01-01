@@ -31,8 +31,8 @@ Lies zu Beginn:
 3. `_PROJECT/01_GITHUB_SETUP.md` (Labels, Milestones, Issue-/PR-Ablauf).
 4. `_PROJECT/02_ISSUES.md` (Verpflichtungen, Abhängigkeiten, Abnahmekriterien).
 5. `_PROJECT/03_SOFTWAREARCHITEKTUR.md` (Modul- und API-Konzept).
-6. `_docs/_school/00_Arbeitsauftrag.md`, `01_Projektantrag.md` und
-   `02_Analyse-Planung.md` (ursprüngliche Quellen, lokal/geschützt).
+6. Lokale, nicht versionierte Schulquellen unter `_docs/_school/`:
+   `00_Arbeitsauftrag.md`, `01_Projektantrag.md` und `02_Analyse-Planung.md`.
 
 Quellenmaßstab: Projektantrag und abgegebene Analyse definieren Ziele,
 Muss-/Soll-/Kann-Anforderungen, Architekturentscheidung und 80-h-Plan.

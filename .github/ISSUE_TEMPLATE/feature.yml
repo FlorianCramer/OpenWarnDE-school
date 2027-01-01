@@ -1,0 +1,67 @@
+name: Feature
+description: Propose a project feature tied to requirements and acceptance criteria.
+title: '[PLAN-ID] '
+labels:
+  - 'type:feature'
+assignees:
+  - FlorianCramer
+body:
+  - type: markdown
+    attributes:
+      value: 'Describe a planned feature. Do not include private school documents, personal data, credentials, or real warning recipients.'
+  - type: input
+    id: context
+    attributes:
+      label: Project context and goal
+      description: Explain the user or project need.
+    validations:
+      required: true
+  - type: input
+    id: requirements
+    attributes:
+      label: Requirement references
+      placeholder: 'F01, NF02, or planning document section'
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Work description and scope
+      description: Include non-goals and relevant technical boundaries.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: '- [ ] Observable, verifiable result'
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link prerequisite issues by their real GitHub numbers, or write None.
+    validations:
+      required: true
+  - type: input
+    id: effort
+    attributes:
+      label: Planned effort
+      placeholder: 'e.g. 2 h'
+    validations:
+      required: true
+  - type: textarea
+    id: quality
+    attributes:
+      label: Quality assurance and test evidence
+      description: Expected checks and, when completed, actual commands and results.
+    validations:
+      required: true
+  - type: textarea
+    id: decisions
+    attributes:
+      label: Technical decisions, deviations, and limitations
+      description: Record decisions and open points; use None when not applicable.
+    validations:
+      required: true
