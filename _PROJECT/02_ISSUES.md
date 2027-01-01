@@ -147,17 +147,21 @@ M1 soll auch ohne produktive Credentials startbar sein.
 
 - [x] Reproduzierbare Installation aus Lockfile und dokumentierter Node-Version.
 - [x] Client, Admin und Server starten lokal; Health-Endpoint aufrufbar.
-- [ ] .env.example enthält nur Platzhalter und relevante Variablen.
-- [ ] Fehlende externe Konfiguration verursacht klare Hinweise, keinen
+- [x] `.env.example` enthält nur Platzhalter und relevante Variablen.
+- [x] Fehlende externe Konfiguration verursacht klare Hinweise, keinen
       Crash der gesamten Basis und keine falsche Erfolgsmeldung.
-- [ ] Befehle und bekannte Setup-Einschränkungen in README dokumentiert.
+- [x] Befehle und bekannte Setup-Einschränkungen in README dokumentiert.
 
 **Bearbeitungsstand (2027-01-01):** `npm run dev` startet Client, Admin und
-Server mit `concurrently`; der lokale Smoke-Test lieferte HTTP 200 für beide
-Web-Apps und den erwarteten Health-Payload. `npm ci` aus dem aktualisierten
-Lockfile war erfolgreich; Node.js `>=22.13.0` ist dokumentiert. Diese beiden
-B03-Kriterien sind in PR #28 teilweise vorgezogen. B03 bleibt offen, bis
-Env-Beispiele, Fehlerverhalten und vollständige Setup-Dokumentation geprüft sind.
+Server mit `concurrently`; die lokalen Smoke-Tests lieferten HTTP 200 für beide
+Web-Apps und den erwarteten Health-Payload. `npm ci` aus dem Lockfile war
+erfolgreich; Node.js `>=22.13.0` ist dokumentiert. `.env.example` enthält nur
+eine öffentliche lokale API-URL und nicht geheime Firebase-Emulator-Platzhalter.
+Die aktuellen Apps benötigen und lesen keine dieser Variablen. Firebase,
+Geocoding und FCM sind nicht integriert; README und Architektur-Dokumentation
+weisen deshalb klar auf inaktive Provider und die begrenzte Bedeutung des
+Health-Status hin. Die B03-Kriterien sind lokal umgesetzt; Issue #3 bleibt bis
+zum Merge des B03-PR offen.
 
 ### B04 – CI, Tests und Qualitäts-Gate
 
