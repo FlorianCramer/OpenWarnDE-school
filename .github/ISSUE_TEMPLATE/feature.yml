@@ -1,14 +1,14 @@
 name: Feature
 description: Propose a project feature tied to requirements and acceptance criteria.
-title: "[PLAN-ID] "
+title: '[PLAN-ID] '
 labels:
-  - "type:feature"
+  - 'type:feature'
 assignees:
   - FlorianCramer
 body:
   - type: markdown
     attributes:
-      value: "Describe a planned feature. Do not include private school documents, personal data, credentials, or real warning recipients."
+      value: 'Describe a planned feature. Do not include private school documents, personal data, credentials, or real warning recipients.'
   - type: input
     id: context
     attributes:
@@ -20,7 +20,7 @@ body:
     id: requirements
     attributes:
       label: Requirement references
-      placeholder: "F01, NF02, or planning document section"
+      placeholder: 'F01, NF02, or planning document section'
     validations:
       required: true
   - type: textarea
@@ -34,7 +34,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      placeholder: "- [ ] Observable, verifiable result"
+      placeholder: '- [ ] Observable, verifiable result'
     validations:
       required: true
   - type: textarea
@@ -48,7 +48,7 @@ body:
     id: effort
     attributes:
       label: Planned effort
-      placeholder: "e.g. 2 h"
+      placeholder: 'e.g. 2 h'
     validations:
       required: true
   - type: textarea

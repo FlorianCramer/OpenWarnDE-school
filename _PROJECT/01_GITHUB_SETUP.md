@@ -107,8 +107,8 @@ geschlossen, nicht nur wegen eines erreichten Datums.
 ---
 name: Projektaufgabe
 about: Implementierungs-, Infrastruktur-, Test- oder Dokumentationsauftrag
-title: "[PLAN-ID] "
-labels: ""
+title: '[PLAN-ID] '
+labels: ''
 ---
 
 ## Ziel / Kontext

@@ -1,8 +1,8 @@
 name: Project task
 description: Plan infrastructure, quality, maintenance, or other project work.
-title: "[PLAN-ID] "
+title: '[PLAN-ID] '
 labels:
-  - "type:chore"
+  - 'type:chore'
 assignees:
   - FlorianCramer
 body:
@@ -28,7 +28,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance criteria
-      placeholder: "- [ ] Verifiable result"
+      placeholder: '- [ ] Verifiable result'
     validations:
       required: true
   - type: textarea
@@ -42,7 +42,7 @@ body:
     id: effort
     attributes:
       label: Planned effort
-      placeholder: "e.g. 1 h"
+      placeholder: 'e.g. 1 h'
     validations:
       required: true
   - type: textarea
