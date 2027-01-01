@@ -24,9 +24,8 @@ Firebase und kontrollierter manueller Testpush.
 
 ## 2. Dokumente vor Arbeitsbeginn
 
-- `_docs/_school/00_Arbeitsauftrag.md`
-- `_docs/_school/01_Projektantrag.md`
-- `_docs/_school/02_Analyse-Planung.md`
+- Lokale, nicht versionierte Schulquellen: `00_Arbeitsauftrag.md`,
+  `01_Projektantrag.md` und `02_Analyse-Planung.md` unter `_docs/_school/`.
 - `_PROJECT/00_PROJEKTSTART.md`
 - `_PROJECT/01_GITHUB_SETUP.md`
 - `_PROJECT/02_ISSUES.md`
@@ -132,7 +131,8 @@ Exakte Konventionen: `_PROJECT/01_GITHUB_SETUP.md`.
 - Issues mit Planungs-ID und echter GitHub-Nummer referenzieren. Planungs-ID
   ist keine GitHub-Nummer. Keine fiktiven Remote-Artefakte.
 - Ein Issue → kurzlebiger Branch → thematisch atomare Commits → PR →
-  geprüfter Squash Merge. Kein direkter main-Commit als Standard.
+  geprüfter Squash Merge. `master` ist Entwicklungs- und PR-Zielbranch;
+  `main` ist historisch und bleibt unverändert.
 - Branch z. B. feat/123-map-view. Conventional Commits:
   feat(map): add interactive map view; Body Refs #123 (echte Nummer).
 - PR verweist auf Issue, Anforderungen, echte Tests und Abweichungen.
@@ -198,3 +198,4 @@ Freigabe nötig ist. Biete die nächste sinnvolle Aufgabe aus dem Backlog an.
 Wenn die Aufgabe blockiert ist, beschreibe den konkreten Blocker und was
 zur Fortsetzung erforderlich ist. Niemals einen nicht ausgeführten Schritt
 als ausgeführt darstellen.
+
