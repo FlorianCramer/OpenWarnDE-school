@@ -2,3 +2,19 @@
 node_modules
 .prettierrc
 package-lock.json
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Private school source documents stay local
+_docs/_school/
+
+# Build output and local tooling
+dist/
+build/
+.next/
+coverage/
+.firebase/
+
